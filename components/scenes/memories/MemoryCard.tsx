@@ -8,7 +8,7 @@ import Print, { type Photo } from "../../ui/Print";
 
 export type Memory = Photo & {
   date?: string;
-  look: "print" | "polaroid" | "full" | "wide" | "film" | "special";
+  look: "print" | "polaroid" | "full" | "wide" | "film" | "phone" | "special";
   /** which part of the photo to keep when it fills the card */
   focus?: string;
   /** puts the caption at the top of a full photo */
@@ -97,11 +97,11 @@ function FullLook({ memory, index }: Look) {
 // A wide photo runs across the whole card, with room for a big caption.
 function WideLook({ memory, index }: Look) {
   return (
-    <Paper tight tone="cream" edge="scallop" className="flex-1" innerClassName="px-6 py-6 short:py-4">
+    <Paper tight tone={index % 2 ? "rose" : "cream"} edge="scallop" className="flex-1" innerClassName="px-6 py-6 short:py-4">
       <Top memory={memory} index={index} />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-9 short:gap-4">
         <AssetImg src={memory.src} alt={memory.alt} className="-mx-3 block w-[calc(100%+1.5rem)] max-w-none -rotate-1 border-[6px] border-white shadow-[0_6px_16px_rgb(92_21_33/0.28)]" />
-        <p className={`${hand} text-[44px] text-maroon short:text-[34px]`}>{memory.caption}</p>
+        <p className={`${hand} text-maroon ${memory.caption.length > 18 ? "text-[36px] short:text-[29px]" : "text-[44px] short:text-[34px]"}`}>{memory.caption}</p>
       </div>
     </Paper>
   );
@@ -120,6 +120,24 @@ function FilmLook({ memory, index }: Look) {
             <span aria-hidden className={holes} />
             <AssetImg src={memory.src} alt={memory.alt} className="h-full w-auto py-2" style={{ aspectRatio: ratio }} />
             <span aria-hidden className={holes} />
+          </div>
+        </div>
+      </div>
+      <p className={`${hand} ${size(memory.caption)} shrink-0`}>{memory.caption}</p>
+    </Paper>
+  );
+}
+
+// A video call, shown in a little phone.
+function PhoneLook({ memory, index }: Look) {
+  const ratio = memory.width / memory.height;
+  return (
+    <Paper tight tone={index % 2 ? "rose" : "cream"} edge="scallop" className="flex-1" innerClassName="px-6 pt-5 pb-5 short:pt-4 short:pb-4">
+      <Top memory={memory} index={index} />
+      <div className="my-4 min-h-0 flex-1 [container-type:size] short:my-2">
+        <div className="grid h-full place-items-center">
+          <div className="-rotate-2 overflow-hidden rounded-[22px] border-[6px] border-[#2a0b10] bg-[#2a0b10] shadow-[0_8px_20px_rgb(92_21_33/0.35)]" style={{ height: `min(100cqh, calc((100cqw - 12px) / ${ratio}))`, aspectRatio: ratio }}>
+            <AssetImg src={memory.src} alt={memory.alt} className="h-full w-full rounded-[15px] object-cover" />
           </div>
         </div>
       </div>
@@ -172,7 +190,7 @@ function SpecialLook({ memory }: Look) {
   );
 }
 
-const looks = { print: PrintLook, polaroid: PolaroidLook, full: FullLook, wide: WideLook, film: FilmLook, special: SpecialLook };
+const looks = { print: PrintLook, polaroid: PolaroidLook, full: FullLook, wide: WideLook, film: FilmLook, phone: PhoneLook, special: SpecialLook };
 
 export default function MemoryCard(props: Look) {
   const Look = looks[props.memory.look];

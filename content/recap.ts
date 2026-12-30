@@ -32,7 +32,7 @@ export const recap = {
 
   // Our memories, shown in this order. "width" and "height" are the photo's size
   // in pixels, so the frame keeps its shape and nothing gets cropped.
-  // "look" is the card style: print, polaroid, full, wide, film or special.
+  // "look" is the card style: print, polaroid, full, wide, film, phone or special.
   // "date" is optional.
   // If you change a photo, give the file a NEW name (see the README).
   memories: {
@@ -47,14 +47,34 @@ export const recap = {
       { src: "/photos/memory-05.be98b2e8.webp", width: 813, height: 1080, alt: "Selfie of us wearing sunglasses", caption: "My birthdaaaay. Thank you for surprising me on this day with tons of gifts, ga. Even tho I'm very hotheaded hehe", date: "Jan 26", look: "special", badge: "candle" },
       { src: "/photos/memory-06.e4a1546e.webp", width: 813, height: 1080, alt: "Selfie of us inside church", caption: "Our first church date of the year", date: "Feb 1", look: "polaroid" },
       { src: "/photos/memory-07.07046375.webp", width: 810, height: 1080, alt: "The two of us looking out from the view deck", caption: "The first time we hiked the view deck. The first and the last, lol", date: "Feb 7", look: "full", focus: "45% 100%", captionTop: true },
+      { src: "/photos/day-0208-1644.d4ac08a5.webp", width: 960, height: 723, alt: "Us having Jollibee by the window", caption: "Jabi date", date: "Feb 8", look: "wide" },
+      { src: "/photos/day-0216-1204.0c8beaf6.webp", width: 813, height: 1080, alt: "Us making pouty faces", caption: "Batchoy date", date: "Feb 16", look: "polaroid" },
+      { src: "/photos/day-0222-1611.bee0595e.webp", width: 810, height: 1080, alt: "Us leaning on each other inside church", caption: "Simba yan sila", date: "Feb 22", look: "full", focus: "38% 100%", captionTop: true },
+      { src: "/photos/day-0222-1628.12351771.webp", width: 960, height: 723, alt: "Selfie of us after church", caption: "Jabi after simba", date: "Feb 22", look: "wide" },
       { src: "/photos/memory-lego.8ee1cf4e.webp", width: 810, height: 1080, alt: "A lego flower set we built", caption: "Building pretty and cutesy lego tulips", date: "Mar 7", look: "print" },
+      { src: "/photos/day-0309-1101.3916149b.webp", width: 607, height: 1080, alt: "Four funny selfies of us", caption: "First Mang Inasal date of the year", date: "Mar 9", look: "film" },
+      { src: "/photos/day-0321-0000.3599c506.webp", width: 720, height: 1080, alt: "Us sitting under a bamboo hut at night", caption: "Kaamulan date", date: "Mar 21", look: "full", focus: "50% 100%", captionTop: true },
       { src: "/photos/memory-08.c516b7b9.webp", width: 960, height: 723, alt: "Selfie of us under the trees at Palaro", caption: "Palaro dateeee", date: "Mar 23", look: "wide" },
+      { src: "/photos/day-0326-1828.ba156378.webp", width: 960, height: 720, alt: "A bucket of chicken and spaghetti", caption: "Jabi celebration after Palaro (arnis player man ang palangga)", date: "Mar 26", look: "print" },
+      { src: "/photos/day-0424-1327.220cf770.webp", width: 813, height: 1080, alt: "Selfie of us, Axl wearing a cap", caption: "First date after my Luzon escapade (uban na unta sa sunod 🤞)", date: "Apr 24", look: "polaroid" },
       { src: "/photos/memory-09.7746f5b1.webp", width: 813, height: 1080, alt: "Night selfie after jogging", caption: "Our first jog together", date: "Jun 14", look: "full", focus: "42% 50%" },
+      { src: "/photos/day-0624-1237.8365bcd6.webp", width: 813, height: 1080, alt: "Selfie of us at the bus stop", caption: "Random pic at Lumbo bus stop", date: "Jun 24", look: "print" },
+      { src: "/photos/day-0702-0037.47fff233.webp", width: 486, height: 1080, alt: "A silly late night video call", caption: "HAHAHAHHAHA", date: "Jul 2", look: "phone" },
+      { src: "/photos/day-0704-0843.dd187298.webp", width: 813, height: 1080, alt: "Selfie of us both in white", caption: "Nakawhite yan sila", date: "Jul 4", look: "polaroid" },
       { src: "/photos/memory-10.48485efb.webp", width: 810, height: 1080, alt: "Bouquet, cake and food for our anniversary", caption: "Our first anniversary. (Away pa iyan sila HAHAHAHA)", date: "Jul 12", look: "special", badge: "year" },
       { src: "/photos/memory-11.580c7860.webp", width: 607, height: 1080, alt: "Four photos of us posing at the cinema", caption: "Our first movie date this year", date: "Aug 2", look: "film" },
+      { src: "/photos/day-0806-0000.2aa1887f.webp", width: 810, height: 1080, alt: "Us looking serious under a tree", caption: "Pak sino ka diyan", date: "Aug 6", look: "full", focus: "45% 50%" },
+      { src: "/photos/day-0809-2018.a7a1d832.webp", width: 960, height: 960, alt: "Palangga giving a grumpy side eye", caption: "Suko iyan siya HHHSHSHSHSH", date: "Aug 9", look: "polaroid" },
       { src: "/photos/memory-12.ed58efac.webp", width: 810, height: 1080, alt: "Palangga holding up burgers", caption: "Angel's Burger date yan sila", date: "Aug 23", look: "print" },
+      { src: "/photos/day-0904-1602.8f0f0cef.webp", width: 607, height: 1080, alt: "Four copies of our cafe selfie", caption: "Pizza cafe date (best pizza)", date: "Sep 4", look: "film" },
+      { src: "/photos/day-0906-1048.84e9881e.webp", width: 960, height: 960, alt: "Us being silly on the bus", caption: "Random bus pic", date: "Sep 6", look: "print" },
       { src: "/photos/memory-13.101fb821.webp", width: 810, height: 1080, alt: "Our reflection in a window by the pool", caption: "You finally agreed to join me at a family event to meet my family. (I'm so happyyyy)", date: "Sep 6", look: "polaroid" },
+      { src: "/photos/day-0925-1155.0c4b1e85.webp", width: 960, height: 720, alt: "Palangga making a face over chicken", caption: "Jabi again HAHAHHAHAA", date: "Sep 25", look: "wide" },
       { src: "/photos/memory-14.eb2ff255.webp", width: 720, height: 1080, alt: "Palangga holding flowers and a birthday cake", caption: "Your birthday. You look so stunning here, my loveee", date: "Oct 2", look: "special", badge: "candle" },
+      { src: "/photos/day-1009-2046.127f162c.webp", width: 486, height: 1080, alt: "Video call with matching inhalers", caption: "Mga masakiton yarn HAHAHHAA", date: "Oct 9", look: "phone" },
+      { src: "/photos/day-1011-1650.d3f5eaf8.webp", width: 607, height: 1080, alt: "Palangga taking photos of the food", caption: "Another date", date: "Oct 11", look: "full", focus: "50% 45%" },
+      { src: "/photos/day-1122-1745.c8985a6a.webp", width: 960, height: 723, alt: "Us at Mang Inasal with halo-halo", caption: "Last Mang Inasal date of the year", date: "Nov 22", look: "wide" },
+      { src: "/photos/day-1211-1101.91d558eb.webp", width: 813, height: 1080, alt: "Selfie of us at McDonald's", caption: "Last McDo date of the year", date: "Dec 11", look: "print" },
       { src: "/photos/memory-15.92c57ced.webp", width: 960, height: 723, alt: "Us on our last date of the year", caption: "Our last date this year", date: "Dec 20", look: "special", badge: "heart" },
     ],
     next: "Next",
