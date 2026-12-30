@@ -92,6 +92,36 @@ button {
   filter: drop-shadow(0 1px 1px rgb(92 21 33 / 0.14)) drop-shadow(0 3px 5px rgb(92 21 33 / 0.12));
 }
 
+/* the little pen mark while a letter is being typed; takes no space */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-right: -2px;
+  vertical-align: -0.18em;
+  background: var(--color-maroon);
+  animation: caret 0.9s steps(1) infinite;
+}
+
+@keyframes flame {
+  from {
+    transform: scale(1, 0.94) rotate(-3deg);
+  }
+  to {
+    transform: scale(0.92, 1.08) rotate(3deg);
+  }
+}
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame 0.7s ease-in-out infinite alternate;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

@@ -37,7 +37,7 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
 
   useEffect(() => {
     if (!open) return;
-    const timer = window.setTimeout(onOpened, reduce ? 0 : 1600);
+    const timer = window.setTimeout(onOpened, reduce ? 0 : 2300);
     return () => window.clearTimeout(timer);
   }, [open, onOpened, reduce]);
 
@@ -70,7 +70,7 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
           className="paper-grain absolute inset-x-4 top-3 bottom-3 rounded-sm px-5 pt-5 text-left"
           style={{ zIndex: open ? 2 : 1 }}
           animate={open ? { y: "-58%" } : { y: 0 }}
-          transition={{ delay: 0.75, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ delay: 0.85, duration: 1.35, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="block text-[17px] italic">{recap.letterOne.greeting}</span>
           {[92, 100, 84, 96].map((w, i) => (
@@ -93,7 +93,7 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
           aria-hidden
           className="absolute inset-x-0 top-0 h-[62%] origin-top"
           animate={open ? { rotateX: 180, zIndex: 0 } : { rotateX: 0, zIndex: 4 }}
-          transition={{ delay: 0.3, duration: 0.55, zIndex: { delay: 0.55, duration: 0 } }}
+          transition={{ delay: 0.3, duration: 0.8, zIndex: { delay: 0.7, duration: 0 } }}
         >
           <svg viewBox="0 0 100 44" preserveAspectRatio="none" className="h-full w-full">
             <path d="M0 0H100L54 41Q50 44 46 41Z" fill="#932f41" stroke="#ecd0cd" strokeWidth="0.7" />

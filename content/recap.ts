@@ -32,27 +32,30 @@ export const recap = {
 
   // Our memories, shown in this order. "width" and "height" are the photo's size
   // in pixels, so the frame keeps its shape and nothing gets cropped.
+  // "look" is the card style: print, polaroid, full, wide, film or special.
+  // "date" is optional.
   // If you change a photo, give the file a NEW name (see the README).
   memories: {
     title: "Memories throughout the year",
     hint: "Swipe to see each one",
+    yearSeal: "1 year",
     photos: [
-      { src: "/photos/memory-01.600e3ad7.webp", width: 813, height: 1080, alt: "Selfie of us on our first date of the year", caption: "First date of 2026" },
-      { src: "/photos/memory-02.a3b73c5b.webp", width: 810, height: 1080, alt: "Mirror selfie of us at the mall", caption: "First mall date of the year" },
-      { src: "/photos/memory-03.08be218b.webp", width: 810, height: 1080, alt: "Palangga holding her framed handprint painting", caption: "This is the first in our bucket list that weve accomplished, to have a painting date with you" },
-      { src: "/photos/memory-04.bc5dcdb0.webp", width: 1006, height: 1080, alt: "Piggyback ride in front of green hills", caption: "Our sabangan date, even done with friends, I truly appreciate having moments with you here" },
-      { src: "/photos/memory-05.be98b2e8.webp", width: 813, height: 1080, alt: "Selfie of us wearing sunglasses", caption: "My birthdaaaay. Thank you for surprising me in this day with tons of gift, ga. Even tho I'm very hotheaded hehe" },
-      { src: "/photos/memory-06.e4a1546e.webp", width: 813, height: 1080, alt: "Selfie of us inside church", caption: "Our first church date of the year" },
-      { src: "/photos/memory-07.07046375.webp", width: 810, height: 1080, alt: "The two of us looking out from the view deck", caption: "First time that we've hiked view deck. the first and the last, lol" },
-      { src: "/photos/memory-lego.8ee1cf4e.webp", width: 810, height: 1080, alt: "A lego flower set we built", caption: "building a pretty and cutesy lego tulips" },
-      { src: "/photos/memory-08.c516b7b9.webp", width: 960, height: 723, alt: "Selfie of us under the trees at Palaro", caption: "Palaro dateeee" },
-      { src: "/photos/memory-09.7746f5b1.webp", width: 813, height: 1080, alt: "Night selfie after jogging", caption: "Our first jogging together" },
-      { src: "/photos/memory-10.48485efb.webp", width: 810, height: 1080, alt: "Bouquet, cake and food for our anniversary", caption: "Our first anniversary. (away pa iyan sila HAHAHAHA)" },
-      { src: "/photos/memory-11.580c7860.webp", width: 607, height: 1080, alt: "Four photos of us posing at the cinema", caption: "Our first movie date this year." },
-      { src: "/photos/memory-12.ed58efac.webp", width: 810, height: 1080, alt: "Palangga holding up burgers", caption: "Angel's burger date yan sila" },
-      { src: "/photos/memory-13.101fb821.webp", width: 810, height: 1080, alt: "Our reflection in a window by the pool", caption: "You finally agreed to join me in a family event to meet with my family. (I'm so happyyyy)" },
-      { src: "/photos/memory-14.eb2ff255.webp", width: 720, height: 1080, alt: "Palangga holding flowers and a birthday cake", caption: "Your birthday. You look so stunning here, my loveee" },
-      { src: "/photos/memory-15.92c57ced.webp", width: 960, height: 723, alt: "Us on our last date of the year", caption: "our last date this year" },
+      { src: "/photos/memory-01.600e3ad7.webp", width: 813, height: 1080, alt: "Selfie of us on our first date of the year", caption: "First date of 2026", date: "Jan 6", look: "polaroid" },
+      { src: "/photos/memory-02.a3b73c5b.webp", width: 810, height: 1080, alt: "Mirror selfie of us at the mall", caption: "First mall date of the year", date: "Jan 11", look: "full", focus: "24% 60%" },
+      { src: "/photos/memory-03.08be218b.webp", width: 810, height: 1080, alt: "Palangga holding her framed handprint painting", caption: "This is the first in our bucket list that weve accomplished, to have a painting date with you", date: "Jan 12", look: "print" },
+      { src: "/photos/memory-04.bc5dcdb0.webp", width: 1006, height: 1080, alt: "Piggyback ride in front of green hills", caption: "Our sabangan date, even done with friends, I truly appreciate having moments with you here", date: "Jan 19", look: "print" },
+      { src: "/photos/memory-05.be98b2e8.webp", width: 813, height: 1080, alt: "Selfie of us wearing sunglasses", caption: "My birthdaaaay. Thank you for surprising me in this day with tons of gift, ga. Even tho I'm very hotheaded hehe", date: "Jan 26", look: "special", badge: "candle" },
+      { src: "/photos/memory-06.e4a1546e.webp", width: 813, height: 1080, alt: "Selfie of us inside church", caption: "Our first church date of the year", date: "Feb 1", look: "polaroid" },
+      { src: "/photos/memory-07.07046375.webp", width: 810, height: 1080, alt: "The two of us looking out from the view deck", caption: "First time that we've hiked view deck. the first and the last, lol", date: "Feb 7", look: "full", focus: "45% 100%", captionTop: true },
+      { src: "/photos/memory-lego.8ee1cf4e.webp", width: 810, height: 1080, alt: "A lego flower set we built", caption: "building a pretty and cutesy lego tulips", date: "Mar 7", look: "print" },
+      { src: "/photos/memory-08.c516b7b9.webp", width: 960, height: 723, alt: "Selfie of us under the trees at Palaro", caption: "Palaro dateeee", date: "Mar 23", look: "wide" },
+      { src: "/photos/memory-09.7746f5b1.webp", width: 813, height: 1080, alt: "Night selfie after jogging", caption: "Our first jogging together", date: "Jun 14", look: "full", focus: "42% 50%" },
+      { src: "/photos/memory-10.48485efb.webp", width: 810, height: 1080, alt: "Bouquet, cake and food for our anniversary", caption: "Our first anniversary. (away pa iyan sila HAHAHAHA)", date: "Jul 12", look: "special", badge: "year" },
+      { src: "/photos/memory-11.580c7860.webp", width: 607, height: 1080, alt: "Four photos of us posing at the cinema", caption: "Our first movie date this year.", date: "Aug 2", look: "film" },
+      { src: "/photos/memory-12.ed58efac.webp", width: 810, height: 1080, alt: "Palangga holding up burgers", caption: "Angel's burger date yan sila", date: "Aug 23", look: "print" },
+      { src: "/photos/memory-13.101fb821.webp", width: 810, height: 1080, alt: "Our reflection in a window by the pool", caption: "You finally agreed to join me in a family event to meet with my family. (I'm so happyyyy)", date: "Sep 6", look: "polaroid" },
+      { src: "/photos/memory-14.eb2ff255.webp", width: 720, height: 1080, alt: "Palangga holding flowers and a birthday cake", caption: "Your birthday. You look so stunning here, my loveee", look: "special", badge: "candle" },
+      { src: "/photos/memory-15.92c57ced.webp", width: 960, height: 723, alt: "Us on our last date of the year", caption: "our last date this year", date: "Dec 20", look: "special", badge: "heart" },
     ],
     next: "Next",
   },
@@ -110,8 +113,10 @@ export const recap = {
     title: "One more letter",
     tapToPlay: "Tap to play",
     greeting: "My love,",
+    // Set large, right after the first paragraph.
+    highlight: "You are always the answer.",
     paragraphs: [
-      "This is the song I want to describe our year. There were tons of obstacles along the way, but I am very happy that I have you. Even in my darkest days, you are always a ray of light for me. I will always love you, palangga. You are always the answer.",
+      "This is the song I want to describe our year. There were tons of obstacles along the way, but I am very happy that I have you. Even in my darkest days, you are always a ray of light for me. I will always love you, palangga.",
       "This year was a rollercoaster, full of emotions and memorable experiences that we will always treasure. Through every climb and every drop, I'm glad it was your hand I was holding.",
       "I know it wasn't perfect, my love. We had plans for the things we wanted to do this year. Some we accomplished, and others remained just plans. It's disappointing, I know, but it only means there are still things we haven't done and can still do next year. Those plans aren't lost. They're just waiting for us.",
       "This coming 2027 will be the culmination of all our hard work, my love. The whole of 2026 was preparation. Everything we sowed this year, we will reap in the next.",
@@ -137,8 +142,11 @@ export const recap = {
 
   // The table of contents at the end.
   menu: {
-    title: "Our keepsake box",
-    subtitle: "Open anything again, whenever you like",
+    title: "Happy New Year,\npalangga",
+    newYear: "2027-01-01T00:00:00+08:00", // midnight in the Philippines
+    countdown: "2027 begins in",
+    arrived: "2027 is here, and it is ours.",
+    photo: { src: "/photos/memory-04.bc5dcdb0.webp", width: 1006, height: 1080, alt: "Piggyback ride in front of green hills" },
     letterOne: "The first letter",
     memories: "Memories throughout the year",
     wrapped: "Our year, wrapped",

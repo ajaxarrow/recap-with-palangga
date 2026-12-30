@@ -20,12 +20,11 @@ function OpenedLetter({ onNext }: { onNext: () => void }) {
       <Bow className="absolute -top-2 left-1/2 w-16 -translate-x-1/2 text-maroon" />
       <TulipDoodle className="pointer-events-none absolute top-3 left-3 w-6 -rotate-12 text-rose" />
       <PixelHeart className="pointer-events-none absolute top-5 right-5 w-4 text-maroon" />
-      <div ref={scroller} tabIndex={0} aria-label={recap.menu.letterOne} className="soft-scroll flex min-h-0 flex-1 flex-col px-6 py-4 short:py-1 mt-4 short:mt-3">
+      <div ref={scroller} tabIndex={0} aria-label={recap.menu.letterOne} className="soft-scroll flex min-h-0 flex-1 flex-col px-6 py-4 short:py-1 mt-4 short:mt-8">
         <div className="my-auto">
-          <Letter root={scroller} greeting={greeting} paragraphs={paragraphs} signOff={signOff} signature={signature} />
-          <div className="pt-7 pb-1">
+          <Letter root={scroller} greeting={greeting} paragraphs={paragraphs} signOff={signOff} signature={signature}>
             <NextButton label={next} onClick={onNext} />
-          </div>
+          </Letter>
         </div>
       </div>
     </Paper>

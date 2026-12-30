@@ -11,11 +11,11 @@ export function Spot() {
   const { title, photo } = recap.wrapped.spot;
   return (
     <Card title={title}>
-      <div className="relative my-auto flex h-full max-h-[420px] min-h-56 flex-col justify-center">
-        <Print photo={photo} tilt={-2} className="flex-1" />
-        <div className="flex shrink-0 items-center gap-3 border-t border-dashed border-rose pt-3">
-          <p className={`${hand} flex-1`}>{photo.caption}</p>
-          <Stamp className="w-11 shrink-0 rotate-6" />
+      <div className="relative my-auto flex h-full min-h-56 flex-col justify-center gap-8 short:gap-3">
+        <Print photo={photo} tilt={-2} className="-mx-3 max-h-64 flex-1" />
+        <div className="flex shrink-0 items-center gap-3 border-t border-dashed border-rose pt-6 short:pt-3">
+          <p className="flex-1 text-center font-hand text-[36px] leading-[1.05] text-balance text-maroon short:text-[29px]">{photo.caption}</p>
+          <Stamp className="w-12 shrink-0 rotate-6" />
         </div>
       </div>
     </Card>
@@ -44,12 +44,12 @@ export function Movie() {
   return (
     <Card title={title} tone="maroon">
       <div className="my-auto flex h-full max-h-[440px] min-h-60 flex-col rounded-lg bg-cream p-3 text-ink">
-        <Print photo={photo} tape={false} className="flex-1" />
+        <Print photo={photo} tape={false} className="-mx-1.5 max-h-60 flex-1" />
         <div className="relative -mx-3 my-2 border-t-2 border-dashed border-rose">
           <span aria-hidden className="absolute -top-2.5 -left-1 h-5 w-5 rounded-full bg-maroon" />
           <span aria-hidden className="absolute -top-2.5 -right-1 h-5 w-5 rounded-full bg-maroon" />
         </div>
-        <p className={hand}>{photo.caption}</p>
+        <p className="my-auto text-center font-hand text-[33px] leading-[1.05] text-balance text-maroon short:text-[27px]">{photo.caption}</p>
         <p className="flex shrink-0 items-center justify-center gap-2 pt-1 text-[15px] text-maroon italic">
           <PixelHeart className="w-3.5" />
           {ticket}

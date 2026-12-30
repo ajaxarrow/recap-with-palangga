@@ -15,7 +15,7 @@ import Vinyl from "./Vinyl";
 export default function LetterTwo({ song, onNext }: { song: Song; onNext: () => void }) {
   const [open, setOpen] = useState(song.started);
   const scroller = useRef<HTMLDivElement>(null);
-  const { title, tapToPlay, greeting, paragraphs, signOff, signature, songBlocked, next } = recap.letterTwo;
+  const { title, tapToPlay, greeting, highlight, paragraphs, signOff, signature, songBlocked, next } = recap.letterTwo;
 
   const tap = () => {
     if (open) song.toggle();
@@ -30,7 +30,7 @@ export default function LetterTwo({ song, onNext }: { song: Song; onNext: () => 
       <Paper edge="scallop" className="flex-1" innerClassName="py-4">
         <PixelHeart className="pointer-events-none absolute top-5 left-5 z-10 w-4 text-rose" />
         <TulipDoodle className="pointer-events-none absolute top-4 right-4 z-10 w-5 rotate-12 text-maroon" />
-        <div ref={scroller} tabIndex={0} aria-label={recap.menu.letterTwo} className="soft-scroll flex min-h-0 flex-1 flex-col overflow-x-hidden px-6 py-4">
+        <div ref={scroller} tabIndex={0} aria-label={recap.menu.letterTwo} className="soft-scroll flex min-h-0 flex-1 flex-col overflow-x-hidden px-6 pt-6 pb-4 [mask-image:linear-gradient(transparent,black_26px)]">
           <div className={open ? "" : "my-auto"}>
             <h1 data-scene-focus tabIndex={-1} className={open ? "sr-only" : "pb-8 text-center text-[28px] italic"}>
               {title}
@@ -51,15 +51,14 @@ export default function LetterTwo({ song, onNext }: { song: Song; onNext: () => 
             {open && (
               <div className="pt-5">
                 <Reveal root={scroller} delay={0.6}>
-                  <div className="relative mb-6">
+                  <div className="relative mb-10">
                     <Print photo={recap.song.photo} tilt={2} className="h-60 short:h-48" />
                     <Bow className="absolute -bottom-2 left-1/2 w-12 -translate-x-1/2 text-maroon" />
                   </div>
                 </Reveal>
-                <Letter root={scroller} greeting={greeting} paragraphs={paragraphs} signOff={signOff} signature={signature} delay={0.7} />
-                <div className="pt-7 pb-1">
+                <Letter root={scroller} greeting={greeting} paragraphs={paragraphs} signOff={signOff} signature={signature} highlight={highlight} delay={3.6} scrollTo>
                   <NextButton label={next} onClick={onNext} />
-                </div>
+                </Letter>
               </div>
             )}
           </div>
