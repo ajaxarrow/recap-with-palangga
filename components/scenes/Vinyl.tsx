@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { recap } from "@/content/recap";
+import { burstFrom } from "@/lib/burst";
+import AssetImg from "../ui/AssetImg";
 import { PlayPauseIcon } from "../ui/TopBar";
 
 type Props = {
@@ -16,7 +17,10 @@ export default function Vinyl({ out, playing, onTap }: Props) {
   return (
     <button
       type="button"
-      onClick={onTap}
+      onClick={(e) => {
+        onTap(); // first, so the song starts inside the tap
+        if (!out) burstFrom(e.currentTarget, 14);
+      }}
       aria-label={label}
       className={`relative mx-auto block aspect-square rounded-sm transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${out ? "w-[46%] -translate-x-[24%]" : "w-[74%]"}`}
     >
@@ -36,7 +40,7 @@ export default function Vinyl({ out, playing, onTap }: Props) {
         </span>
       </span>
       <span className="absolute inset-0 overflow-hidden rounded-sm border-[5px] border-white bg-rose-pale shadow-[0_8px_18px_rgb(92_21_33/0.28)]">
-        <Image src={cover} alt={coverAlt} fill sizes="(max-width: 430px) 70vw, 300px" loading="eager" className="object-cover" />
+        <AssetImg src={cover} alt={coverAlt} className="h-full w-full object-cover" />
       </span>
       {out && (
         <span aria-hidden className="absolute -right-2 -bottom-2 grid h-11 w-11 place-items-center rounded-full bg-maroon text-cream shadow-md">

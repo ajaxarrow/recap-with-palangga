@@ -12,6 +12,7 @@ export const recap = {
   loading: {
     slogan: "One last look at 2026, then hello, 2027.",
     status: "Opening your keepsake box",
+    openNow: "Open it now",
   },
 
   // First letter. Each item in "paragraphs" is one paragraph.
@@ -22,71 +23,89 @@ export const recap = {
     greeting: "Palangga,",
     paragraphs: [
       "Before we welcome the new year, I want to pause and tell you how grateful I am for every memory we made in this one.",
-      "So before we make new ones, let's look back. Each moment we shared is an ember, still warm and still glowing. Let's gather them all and let them light the fire we carry into the new year.",
+      "Before we make new memories, I just want to share this with you, so together we can remember all of the memories we made. All the glowing moments, whether they were warm or not. Let's gather all of these colorful memories and let them light the fire we carry into the new year.",
     ],
     signOff: "Love,",
     signature: "Axl",
-    next: "Take me back, palangga",
+    next: "Next",
   },
 
-  // Six photos. "src" points to a file inside the public folder.
-  // "alt" describes the photo for screen readers.
-  highlights: {
-    title: "Our highlights",
+  // Our memories, shown in this order. "width" and "height" are the photo's size
+  // in pixels, so the frame keeps its shape and nothing gets cropped.
+  // If you change a photo, give the file a NEW name (see the README).
+  memories: {
+    title: "Memories throughout the year",
     hint: "Swipe to see each one",
     photos: [
-      { src: "/photos/highlight-1.jpg", alt: "Highlight photo 1", caption: "Caption for highlight #1" },
-      { src: "/photos/highlight-2.jpg", alt: "Highlight photo 2", caption: "Caption for highlight #2" },
-      { src: "/photos/highlight-3.jpg", alt: "Highlight photo 3", caption: "Caption for highlight #3" },
-      { src: "/photos/highlight-4.jpg", alt: "Highlight photo 4", caption: "Caption for highlight #4" },
-      { src: "/photos/highlight-5.jpg", alt: "Highlight photo 5", caption: "Caption for highlight #5" },
-      { src: "/photos/highlight-6.jpg", alt: "Highlight photo 6", caption: "Caption for highlight #6" },
+      { src: "/photos/memory-01.600e3ad7.webp", width: 813, height: 1080, alt: "Selfie of us on our first date of the year", caption: "First date of 2026" },
+      { src: "/photos/memory-02.a3b73c5b.webp", width: 810, height: 1080, alt: "Mirror selfie of us at the mall", caption: "First mall date of the year" },
+      { src: "/photos/memory-03.08be218b.webp", width: 810, height: 1080, alt: "Palangga holding her framed handprint painting", caption: "This is the first in our bucket list that weve accomplished, to have a painting date with you" },
+      { src: "/photos/memory-04.bc5dcdb0.webp", width: 1006, height: 1080, alt: "Piggyback ride in front of green hills", caption: "Our sabangan date, even done with friends, I truly appreciate having moments with you here" },
+      { src: "/photos/memory-05.be98b2e8.webp", width: 813, height: 1080, alt: "Selfie of us wearing sunglasses", caption: "My birthdaaaay. Thank you for surprising me in this day with tons of gift, ga. Even tho I'm very hotheaded hehe" },
+      { src: "/photos/memory-06.e4a1546e.webp", width: 813, height: 1080, alt: "Selfie of us inside church", caption: "Our first church date of the year" },
+      { src: "/photos/memory-07.07046375.webp", width: 810, height: 1080, alt: "The two of us looking out from the view deck", caption: "First time that we've hiked view deck. the first and the last, lol" },
+      { src: "/photos/memory-lego.8ee1cf4e.webp", width: 810, height: 1080, alt: "A lego flower set we built", caption: "building a pretty and cutesy lego tulips" },
+      { src: "/photos/memory-08.c516b7b9.webp", width: 960, height: 723, alt: "Selfie of us under the trees at Palaro", caption: "Palaro dateeee" },
+      { src: "/photos/memory-09.7746f5b1.webp", width: 813, height: 1080, alt: "Night selfie after jogging", caption: "Our first jogging together" },
+      { src: "/photos/memory-10.48485efb.webp", width: 810, height: 1080, alt: "Bouquet, cake and food for our anniversary", caption: "Our first anniversary. (away pa iyan sila HAHAHAHA)" },
+      { src: "/photos/memory-11.580c7860.webp", width: 607, height: 1080, alt: "Four photos of us posing at the cinema", caption: "Our first movie date this year." },
+      { src: "/photos/memory-12.ed58efac.webp", width: 810, height: 1080, alt: "Palangga holding up burgers", caption: "Angel's burger date yan sila" },
+      { src: "/photos/memory-13.101fb821.webp", width: 810, height: 1080, alt: "Our reflection in a window by the pool", caption: "You finally agreed to join me in a family event to meet with my family. (I'm so happyyyy)" },
+      { src: "/photos/memory-14.eb2ff255.webp", width: 720, height: 1080, alt: "Palangga holding flowers and a birthday cake", caption: "Your birthday. You look so stunning here, my loveee" },
+      { src: "/photos/memory-15.92c57ced.webp", width: 960, height: 723, alt: "Us on our last date of the year", caption: "our last date this year" },
     ],
-    next: "There's more of us",
+    next: "Next",
   },
 
-  // The five recap cards.
+  // The "wrapped" cards.
   wrapped: {
     title: "Our year, wrapped",
-    spots: {
-      title: "Favorite spots",
-      items: ["Our favorite spot #1", "Our favorite spot #2", "Our favorite spot #3"],
-      note: "A short note about where we kept going back to",
+    spot: {
+      title: "Favorite spot",
+      photo: { src: "/photos/extra-01.9c5cc19d.webp", width: 960, height: 723, alt: "The two of us sharing bowls of batchoy", caption: "The best batchoy in the city" },
     },
-    hobbies: {
-      title: "Favorite hobbies",
-      items: ["Our favorite hobby #1", "Our favorite hobby #2", "Our favorite hobby #3"],
-      note: "A short note about how we spent our time",
-    },
-    food: {
-      title: "Favorite food",
-      courses: [
-        { course: "To start", dish: "Our favorite food #1" },
-        { course: "The main", dish: "Our favorite food #2" },
-        { course: "Something sweet", dish: "Our favorite food #3" },
+    thing: {
+      title: "Favorite thing to do",
+      photos: [
+        { src: "/photos/extra-06.0ae5c7fa.webp", width: 960, height: 723, alt: "Selfie of us eating chicken together", caption: "Our favorite thing to do is eating at our favorite spot" },
+        { src: "/photos/extra-07.95c0eaff.webp", width: 960, height: 723, alt: "Selfie of us at a table by the window", caption: "Our favorite thing to do is eating at our favorite spot" },
       ],
-      note: "Served with: a short note about us",
+      caption: "Our favorite thing to do is eating at our favorite spot",
+    },
+    movie: {
+      title: "Movie night",
+      ticket: "Admit two",
+      photo: { src: "/photos/extra-02.7f3f4ae1.webp", width: 960, height: 723, alt: "The two of us outside the cinema at the mall", caption: "After watching Sunrise on the Reaping" },
+    },
+    portrait: {
+      title: "My favorite picture of you",
+      photo: { src: "/photos/extra-03.95cd2ea6.webp", width: 810, height: 1080, alt: "Palangga in her uniform, smiling on a tree-lined path", caption: "This is my favorite picture of you that i captured this year. You look very professional and I really imagine you teaching in front of your students." },
+    },
+    blooper: {
+      title: "Blooper",
+      doodle: "zzz",
+      photo: { src: "/photos/extra-04.5863e577.webp", width: 810, height: 1080, alt: "Palangga asleep over her notes", caption: "mastudy daw iyan siya" },
+    },
+    business: {
+      title: "Our small business",
+      photo: { src: "/photos/extra-05.1e40ab5a.webp", width: 960, height: 723, alt: "The two of us at our thrift selling spot", caption: "us while selling thrifted clothes. We really earn a lot of money from our small thrifting business" },
     },
     song: {
       title: "Our song",
-      note: "A short note about why this one is ours",
       nowPlaying: "Now playing",
     },
-    plans: {
-      title: "Plans for 2027",
-      items: ["Our plan #1", "Our plan #2", "Our plan #3", "Our plan #4"],
-      note: "Tap a box to tick it off",
-    },
-    next: "One more letter",
+    next: "Next",
   },
 
   // The song that plays with the second letter.
   song: {
-    title: "Our song title",
-    artist: "Artist name",
-    file: "/music/song.mp3",
-    cover: "/music/album-cover.jpg",
-    coverAlt: "Album cover for our song",
+    title: "Bawat Daan",
+    artist: "Ebe Dancel",
+    file: "/music/bawat-daan.ac81d1b7.mp3",
+    cover: "/music/sleeve.28e6ccba.webp",
+    coverAlt: "Record sleeve with tulips for Bawat Daan by Ebe Dancel",
+    // The photo shown under the record.
+    photo: { src: "/photos/extra-08.0a0597e7.webp", width: 813, height: 1080, alt: "Selfie of us on a field, palangga holding flowers", caption: "" },
   },
 
   // Second letter.
@@ -95,6 +114,7 @@ export const recap = {
     tapToPlay: "Tap to play",
     greeting: "My love,",
     paragraphs: [
+      "This is the song I want to describe our year. There were tons of obstacles along the way, but I am very happy that I have you. Even in my darkest days, you are always a ray of light for me. I will always love you, palangga. You are always the answer.",
       "This year was a rollercoaster, full of emotions and memorable experiences that we will always treasure. Through every climb and every drop, I'm glad it was your hand I was holding.",
       "I know it wasn't perfect, my love. We had plans for the things we wanted to do this year. Some we accomplished, and others remained just plans. It's disappointing, I know, but it only means there are still things we haven't done and can still do next year. Those plans aren't lost. They're just waiting for us.",
       "This coming 2027 will be the culmination of all our hard work, my love. The whole of 2026 was preparation. Everything we sowed this year, we will reap in the next.",
@@ -103,7 +123,16 @@ export const recap = {
     signOff: "Love,",
     signature: "Axl",
     songBlocked: "The song did not start. Tap play to try again.",
-    next: "Keep this with me",
+    next: "Next",
+  },
+
+  // The pixel tulips at the end.
+  tulips: {
+    title: "For you, palangga",
+    message: "To a prosperous year, full of blessings ahead of us.",
+    hint: "Drag to turn, tap a bloom",
+    bouquetLabel: "A bouquet of pixel tulips. Arrow keys turn it, Enter sends hearts.",
+    next: "Next",
   },
 
   // The table of contents at the end.
@@ -111,9 +140,10 @@ export const recap = {
     title: "Our keepsake box",
     subtitle: "Open anything again, whenever you like",
     letterOne: "The first letter",
-    highlights: "Our highlights",
+    memories: "Memories throughout the year",
     wrapped: "Our year, wrapped",
     letterTwo: "The second letter",
+    tulips: "Your tulips",
     playAgain: "Play it again",
   },
 

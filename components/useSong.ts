@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { recap } from "@/content/recap";
+import { onSongReady } from "@/lib/preload";
 
 // Controls the single <audio> element that lives above all the scenes.
 export function useSong() {
@@ -9,12 +11,31 @@ export function useSong() {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  // Hand the preloaded song to the player as soon as it arrives.
+  useEffect(() => {
+    const el = audio.current;
+    if (!el) return;
+    // if the in-memory copy cannot be played, use the normal address
+    const fallBack = () => {
+      if (el.src.startsWith("blob:")) el.src = recap.song.file;
+    };
+    el.addEventListener("error", fallBack);
+    const stopListening = onSongReady((url) => {
+      if (!el.getAttribute("src")) el.src = url;
+    });
+    return () => {
+      stopListening();
+      el.removeEventListener("error", fallBack);
+    };
+  }, []);
+
   // Call this directly from a tap handler so iOS Safari allows the sound.
   const play = useCallback(() => {
     const el = audio.current;
     if (!el) return;
     setStarted(true);
     setFailed(false);
+    if (!el.getAttribute("src")) el.src = recap.song.file; // still downloading
     if (el.error) el.load();
     el.play().catch(() => {
       setPlaying(false);

@@ -3,6 +3,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { recap } from "@/content/recap";
+import { burstFrom } from "@/lib/burst";
+import { Bow, PixelHeart, Stamp, TulipDoodle } from "../ui/Decor";
 import { DoodleHeart, HEART_PATH } from "../ui/Hearts";
 import Paper from "../ui/Paper";
 
@@ -21,9 +23,9 @@ function SealHalf({ side, broken }: { side: "left" | "right"; broken: boolean })
       animate={broken ? { x: dir * 26, y: 14, rotate: dir * 24, opacity: 0 } : { x: 0, y: 0, rotate: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <path d={wax} fill="#7a1f2e" />
-      <circle cx="50" cy="50" r="30" fill="none" stroke="#5c1521" strokeWidth="3" />
-      <path d={HEART_PATH} transform="translate(27.500 28) scale(1.900)" fill="#ecd0cd" />
+      <path d={wax} fill="#e9c2c0" />
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#c98a8f" strokeWidth="3" />
+      <path d={HEART_PATH} transform="translate(27.500 28) scale(1.900)" fill="#7a1f2e" />
     </motion.svg>
   );
 }
@@ -40,8 +42,12 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
   }, [open, onOpened, reduce]);
 
   return (
-    <Paper className="flex-1" innerClassName="items-center justify-center gap-8 overflow-hidden px-6">
-      <DoodleHeart className="absolute top-8 right-8 h-8 w-9 rotate-12 text-rose" />
+    <Paper tone="rose" edge="scallop" className="flex-1" innerClassName="items-center justify-center gap-8 overflow-hidden px-6 short:gap-5">
+      <DoodleHeart className="absolute top-8 right-8 h-8 w-9 rotate-12 text-maroon" />
+      <TulipDoodle className="absolute bottom-7 left-7 w-9 -rotate-12 text-maroon" />
+      <TulipDoodle className="absolute right-7 bottom-9 w-7 rotate-12 text-rose" />
+      <Bow className="absolute top-7 left-6 w-14 -rotate-12 text-maroon" />
+      <PixelHeart className="absolute top-[18%] left-[18%] w-4 text-rose" />
       <h1 data-scene-focus tabIndex={-1} className="font-hand text-4xl text-maroon">
         {recap.letterOne.envelopeTo}
       </h1>
@@ -49,11 +55,14 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
       <button
         type="button"
         aria-label={recap.letterOne.openLabel}
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          if (!open) burstFrom(e.currentTarget, 12);
+          setOpen(true);
+        }}
         className="relative aspect-[10/7] w-full max-w-[300px] rounded-md"
         style={{ perspective: 900 }}
       >
-        <span aria-hidden className="absolute inset-0 rounded-md bg-[#c27f86] shadow-[0_14px_24px_rgb(92_21_33/0.22)]" />
+        <span aria-hidden className="absolute inset-0 rounded-md bg-[#4f111d] shadow-[0_14px_24px_rgb(92_21_33/0.22)]" />
 
         {/* the page inside */}
         <motion.span
@@ -71,11 +80,13 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
 
         {/* front pocket */}
         <svg aria-hidden viewBox="0 0 100 70" preserveAspectRatio="none" className="absolute inset-0 z-[3] h-full w-full">
-          <path d="M0 0 50 40 0 70Z" fill="#e3b9b8" />
-          <path d="M100 0 50 40 100 70Z" fill="#e3b9b8" />
-          <path d="M0 70 50 32 100 70Z" fill="#ecd0cd" />
-          <path d="M0 70 50 32 100 70" fill="none" stroke="#c98a8f" strokeWidth="0.500" />
+          <path d="M0 0 50 40 0 70Z" fill="#7a1f2e" />
+          <path d="M100 0 50 40 100 70Z" fill="#7a1f2e" />
+          <path d="M0 70 50 32 100 70Z" fill="#8c2a3b" />
+          <path d="M0 70 50 32 100 70" fill="none" stroke="#ecd0cd" strokeWidth="0.7" />
         </svg>
+
+        <Stamp className="absolute right-3 bottom-2 z-[3] w-9 rotate-6" />
 
         {/* flap */}
         <motion.span
@@ -85,7 +96,7 @@ export default function Envelope({ onOpened }: { onOpened: () => void }) {
           transition={{ delay: 0.3, duration: 0.55, zIndex: { delay: 0.55, duration: 0 } }}
         >
           <svg viewBox="0 0 100 44" preserveAspectRatio="none" className="h-full w-full">
-            <path d="M0 0H100L54 41Q50 44 46 41Z" fill="#dbaaac" />
+            <path d="M0 0H100L54 41Q50 44 46 41Z" fill="#932f41" stroke="#ecd0cd" strokeWidth="0.7" />
           </svg>
         </motion.span>
 

@@ -2,13 +2,14 @@
 
 import { AnimatePresence } from "motion/react";
 import { useCallback, useState } from "react";
-import { recap } from "@/content/recap";
-import Highlights from "./scenes/Highlights";
 import LetterOne from "./scenes/LetterOne";
 import LetterTwo from "./scenes/LetterTwo";
 import Loading from "./scenes/Loading";
+import Memories from "./scenes/Memories";
 import Menu, { type Chapter } from "./scenes/Menu";
+import Tulips from "./scenes/Tulips";
 import Wrapped from "./scenes/Wrapped";
+import FloatingHearts from "./ui/FloatingHearts";
 import TopBar from "./ui/TopBar";
 import { useSong } from "./useSong";
 
@@ -34,9 +35,9 @@ export default function Keepsake() {
 
   return (
     <main className="relative mx-auto h-dvh w-full max-w-[430px] overflow-hidden">
+      <FloatingHearts />
       <audio
         ref={audioRef}
-        src={recap.song.file}
         loop
         preload="auto"
         onPlay={() => song.setPlaying(true)}
@@ -52,10 +53,11 @@ export default function Keepsake() {
       <AnimatePresence mode="wait">
         <div key={`${scene}-${run}`} className="contents">
           {scene === "loading" && <Loading onDone={start} />}
-          {scene === "letterOne" && <LetterOne onNext={() => setScene("highlights")} />}
-          {scene === "highlights" && <Highlights onNext={() => setScene("wrapped")} />}
+          {scene === "letterOne" && <LetterOne onNext={() => setScene("memories")} />}
+          {scene === "memories" && <Memories onNext={() => setScene("wrapped")} />}
           {scene === "wrapped" && <Wrapped playing={song.playing} onNext={() => setScene("letterTwo")} />}
-          {scene === "letterTwo" && <LetterTwo song={song} onNext={goToMenu} />}
+          {scene === "letterTwo" && <LetterTwo song={song} onNext={() => setScene("tulips")} />}
+          {scene === "tulips" && <Tulips onNext={goToMenu} />}
           {scene === "menu" && <Menu onOpen={setScene} onReplay={replay} />}
         </div>
       </AnimatePresence>

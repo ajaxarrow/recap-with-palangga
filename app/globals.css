@@ -11,7 +11,7 @@
   --color-rose-pale: #ecd0cd;
   --color-blush: #f0d9d6;
   --color-cream: #fcf6ee;
-  --font-serif: "Lora Variable", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
   --font-hand: "Caveat", "Bradley Hand", cursive;
 }
 
@@ -57,6 +57,31 @@ button {
 .paper-grain {
   background-color: var(--color-cream);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.paper-rose {
+  background-color: #f7dfdc;
+}
+
+.paper-maroon {
+  background-color: #6d1a28;
+}
+
+/* focus rings need a light colour on the dark cards */
+.paper-maroon ~ div :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+@keyframes heart-drift {
+  from {
+    transform: translate3d(0, 12px, 0) rotate(-10deg);
+  }
+  to {
+    transform: translate3d(10px, -34px, 0) rotate(12deg);
+  }
+}
+.heart-drift {
+  animation: heart-drift ease-in-out infinite alternate;
 }
 
 .paper-shadow {

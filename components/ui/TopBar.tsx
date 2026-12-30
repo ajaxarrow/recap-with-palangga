@@ -20,7 +20,7 @@ export function PlayPauseIcon({ playing, className = "" }: { playing: boolean; c
 export default function TopBar({ showMenu, onMenu, showSong, playing, onToggleSong }: Props) {
   const chip = "pointer-events-auto flex h-11 items-center justify-center rounded-full border border-maroon/30 bg-cream text-maroon shadow-[0_3px_8px_rgb(92_21_33/0.14)]";
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 pt-[calc(env(safe-area-inset-top)+0.6rem)]">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-[calc(env(safe-area-inset-top)+0.6rem)]">
       {showMenu ? (
         <button type="button" onClick={onMenu} aria-label={recap.labels.backToMenuLong} className={`${chip} gap-1.5 pr-4 pl-3 text-[15px]`}>
           <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

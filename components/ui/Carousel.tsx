@@ -5,16 +5,18 @@ import { recap } from "@/content/recap";
 
 type Props = {
   label: string;
-  slides: ReactNode[];
+  count: number;
+  renderSlide: (i: number) => ReactNode;
 };
 
 // Swipeable cards using native scroll snapping, so vertical scrolling never
 // fights the swipe. Also works with buttons, arrow keys and mouse dragging.
-export default function Carousel({ label, slides }: Props) {
+export default function Carousel({ label, count, renderSlide }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; index: number } | null>(null);
   const [index, setIndex] = useState(0);
-  const last = slides.length - 1;
+  const last = count - 1;
+  const position = `${index + 1} of ${count}`;
 
   const step = () => {
     const el = track.current;
@@ -56,13 +58,7 @@ export default function Carousel({ label, slides }: Props) {
   };
 
   return (
-    <div
-      role="group"
-      aria-roledescription="carousel"
-      aria-label={label}
-      onKeyDown={onKeyDown}
-      className="flex min-h-0 flex-1 flex-col gap-2"
-    >
+    <div role="group" aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown} className="flex min-h-0 flex-1 flex-col gap-2 short:gap-0.5">
       <div
         ref={track}
         tabIndex={0}
@@ -71,36 +67,42 @@ export default function Carousel({ label, slides }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="no-scrollbar -mx-4 flex min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden px-8 py-2 select-none"
+        className="no-scrollbar -mx-4 flex min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden px-7 py-2 select-none"
       >
-        {slides.map((slide, i) => (
+        {Array.from({ length: count }, (_, i) => (
           <div
             key={i}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${slides.length}`}
+            aria-label={`${i + 1} of ${count}`}
             inert={i !== index}
             className="flex min-h-0 w-full shrink-0 snap-center flex-col"
           >
-            {slide}
+            {renderSlide(i)}
           </div>
         ))}
       </div>
 
-      <div className="flex shrink-0 items-center justify-between px-1">
+      <div className="flex shrink-0 items-center justify-between gap-3 px-1">
         <Arrow label={recap.labels.previous} disabled={index === 0} onClick={() => goTo(index - 1)} flip />
-        <div className="flex items-center gap-2" aria-hidden>
-          {slides.map((_, i) => (
-            <span
-              key={i}
-              className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-maroon" : "w-2 bg-rose"}`}
-            />
-          ))}
-        </div>
+        {count > 8 ? (
+          <div aria-hidden className="flex flex-1 flex-col items-center gap-1">
+            <span className="text-[15px] leading-none italic tabular-nums">{position}</span>
+            <span className="block h-2.5 w-full max-w-44 overflow-hidden bg-rose-pale [clip-path:polygon(0_0,100%_0,calc(100%-5px)_50%,100%_100%,0_100%,5px_50%)]">
+              <span className="block h-full origin-left bg-maroon transition-transform duration-300" style={{ transform: `scaleX(${(index + 1) / count})` }} />
+            </span>
+          </div>
+        ) : (
+          <div aria-hidden className="flex items-center gap-2">
+            {Array.from({ length: count }, (_, i) => (
+              <span key={i} className={`h-2 rounded-full ${i === index ? "w-5 bg-maroon" : "w-2 bg-rose"}`} />
+            ))}
+          </div>
+        )}
         <Arrow label={recap.labels.next} disabled={index === last} onClick={() => goTo(index + 1)} />
       </div>
       <p className="sr-only" aria-live="polite">
-        {index + 1} of {slides.length}
+        {position}
       </p>
     </div>
   );
@@ -113,10 +115,10 @@ function Arrow(props: { label: string; disabled: boolean; onClick: () => void; f
       aria-label={props.label}
       aria-disabled={props.disabled}
       onClick={props.onClick}
-      className="grid h-11 w-11 place-items-center rounded-full border border-maroon/35 bg-cream text-maroon aria-disabled:cursor-default aria-disabled:opacity-35"
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-maroon/35 bg-cream text-maroon aria-disabled:cursor-default aria-disabled:opacity-35"
     >
       <svg aria-hidden viewBox="0 0 24 24" className={`h-5 w-5 ${props.flip ? "-scale-x-100" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 5.500 15.500 12 9 18.500" />
+        <path d="M9 5.5 15.5 12 9 18.5" />
       </svg>
     </button>
   );

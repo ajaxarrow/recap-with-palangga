@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { burstFrom } from "@/lib/burst";
 import { Heart } from "./Hearts";
 
 // A ribbon-shaped button with a heart that beats.
@@ -12,7 +13,8 @@ export default function NextButton({ label, onClick }: { label: string; onClick:
   return (
     <button
       type="button"
-      onClick={() => {
+      onClick={(e) => {
+        burstFrom(e.currentTarget, 8);
         setTapped(true);
         onClick();
       }}
