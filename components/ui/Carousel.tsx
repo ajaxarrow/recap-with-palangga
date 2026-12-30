@@ -2,16 +2,21 @@
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { recap } from "@/content/recap";
+import NextButton from "./NextButton";
 
 type Props = {
   label: string;
   count: number;
   renderSlide: (i: number) => ReactNode;
+  /** label of the button below, which shows one card at a time */
+  next: string;
+  /** called when Next is tapped on the last card */
+  onFinish: () => void;
 };
 
 // Swipeable cards using native scroll snapping, so vertical scrolling never
 // fights the swipe. Also works with buttons, arrow keys and mouse dragging.
-export default function Carousel({ label, count, renderSlide }: Props) {
+export default function Carousel({ label, count, renderSlide, next, onFinish }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; index: number } | null>(null);
   const [index, setIndex] = useState(0);
@@ -76,7 +81,7 @@ export default function Carousel({ label, count, renderSlide }: Props) {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${count}`}
             inert={i !== index}
-            className="flex min-h-0 w-full shrink-0 snap-center flex-col"
+            className="flex min-h-0 w-full shrink-0 snap-center snap-always flex-col"
           >
             {renderSlide(i)}
           </div>
@@ -84,7 +89,7 @@ export default function Carousel({ label, count, renderSlide }: Props) {
       </div>
 
       <div className="flex shrink-0 items-center justify-between gap-3 px-1">
-        <Arrow label={recap.labels.previous} disabled={index === 0} onClick={() => goTo(index - 1)} flip />
+        <Arrow label={recap.labels.previous} disabled={index === 0} onClick={() => goTo(index - 1)} />
         {count > 8 ? (
           <div aria-hidden className="flex flex-1 flex-col items-center gap-1">
             <span className="text-[15px] leading-none italic tabular-nums">{position}</span>
@@ -99,16 +104,19 @@ export default function Carousel({ label, count, renderSlide }: Props) {
             ))}
           </div>
         )}
-        <Arrow label={recap.labels.next} disabled={index === last} onClick={() => goTo(index + 1)} />
+        <span aria-hidden className="w-11 shrink-0" />
       </div>
       <p className="sr-only" aria-live="polite">
         {position}
       </p>
+      <div className="shrink-0 pt-1">
+        <NextButton label={next} onClick={() => (index < last ? goTo(index + 1) : onFinish())} />
+      </div>
     </div>
   );
 }
 
-function Arrow(props: { label: string; disabled: boolean; onClick: () => void; flip?: boolean }) {
+function Arrow(props: { label: string; disabled: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -117,7 +125,7 @@ function Arrow(props: { label: string; disabled: boolean; onClick: () => void; f
       onClick={props.onClick}
       className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-maroon/35 bg-cream text-maroon aria-disabled:cursor-default aria-disabled:opacity-35"
     >
-      <svg aria-hidden viewBox="0 0 24 24" className={`h-5 w-5 ${props.flip ? "-scale-x-100" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 -scale-x-100" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 5.5 15.5 12 9 18.5" />
       </svg>
     </button>

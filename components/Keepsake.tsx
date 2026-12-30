@@ -55,7 +55,7 @@ export default function Keepsake() {
           {scene === "loading" && <Loading onDone={start} />}
           {scene === "letterOne" && <LetterOne onNext={() => setScene("memories")} />}
           {scene === "memories" && <Memories onNext={() => setScene("wrapped")} />}
-          {scene === "wrapped" && <Wrapped playing={song.playing} onNext={() => setScene("letterTwo")} />}
+          {scene === "wrapped" && <Wrapped onNext={() => setScene("letterTwo")} />}
           {scene === "letterTwo" && <LetterTwo song={song} onNext={() => setScene("tulips")} />}
           {scene === "tulips" && <Tulips onNext={goToMenu} />}
           {scene === "menu" && <Menu onOpen={setScene} onReplay={replay} />}

@@ -24,6 +24,7 @@ export default function Bouquet({ onFallback }: { onFallback: () => void }) {
         controls.current = mod.startBouquet({
           host: host.current,
           still: !!reduce,
+          word: recap.tulips.word,
           onBloom: (x, y) => burstHearts(x, y, 7),
           onLost: () => setFailed(true),
         });
@@ -53,7 +54,7 @@ export default function Bouquet({ onFallback }: { onFallback: () => void }) {
 
   if (failed) {
     return (
-      <div className="absolute inset-0 p-3">
+      <div className="absolute inset-0">
         <TulipsFallback label={label} />
       </div>
     );

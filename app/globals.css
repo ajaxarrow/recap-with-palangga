@@ -101,7 +101,8 @@ button {
 
 .soft-scroll {
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* contain up and down only, so sideways swipes still reach the cards */
+  overscroll-behavior: auto contain;
   scrollbar-width: thin;
   scrollbar-color: var(--color-rose-pale) transparent;
 }

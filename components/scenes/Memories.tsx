@@ -4,7 +4,6 @@ import { recap } from "@/content/recap";
 import Carousel from "../ui/Carousel";
 import { Bow, PixelHeart, TulipDoodle } from "../ui/Decor";
 import { DoodleHeart } from "../ui/Hearts";
-import NextButton from "../ui/NextButton";
 import Paper from "../ui/Paper";
 import Print from "../ui/Print";
 import Scene from "../ui/Scene";
@@ -48,10 +47,7 @@ export default function Memories({ onNext }: { onNext: () => void }) {
         </h1>
         <p className="text-[15px] text-ink-soft short:hidden">{hint}</p>
       </header>
-      <Carousel label={title} count={photos.length} renderSlide={slide} />
-      <div className="shrink-0">
-        <NextButton label={next} onClick={onNext} />
-      </div>
+      <Carousel label={title} count={photos.length} renderSlide={slide} next={next} onFinish={onNext} />
     </Scene>
   );
 }

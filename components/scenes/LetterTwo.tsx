@@ -41,7 +41,7 @@ export default function LetterTwo({ song, onNext }: { song: Song; onNext: () => 
               <p className="text-[15px] text-ink-soft italic">{recap.song.artist}</p>
             </div>
             {!open && (
-              <p aria-hidden className="pt-6 text-center font-hand text-[30px] text-maroon">
+              <p aria-hidden onClick={tap} className="cursor-pointer py-6 text-center font-hand text-[30px] text-maroon">
                 {tapToPlay}
               </p>
             )}

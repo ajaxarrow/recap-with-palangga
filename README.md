@@ -3,7 +3,7 @@
 A small New Year keepsake site. Made to be opened on a phone.
 
 Scenes: loading, first letter, memories, our year wrapped, second letter with
-the record player, pixel tulips, and a menu.
+the record player, tulips drawn with letters, and a menu.
 
 The loading heart is real: it downloads every photo, font, the song and the
 tulips before moving on, so nothing has to load later.

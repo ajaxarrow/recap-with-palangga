@@ -60,6 +60,7 @@ export const recap = {
   // The "wrapped" cards.
   wrapped: {
     title: "Our year, wrapped",
+    hint: "Swipe to see each one",
     spot: {
       title: "Favorite spot",
       photo: { src: "/photos/extra-01.9c5cc19d.webp", width: 960, height: 723, alt: "The two of us sharing bowls of batchoy", caption: "The best batchoy in the city" },
@@ -67,10 +68,10 @@ export const recap = {
     thing: {
       title: "Favorite thing to do",
       photos: [
-        { src: "/photos/extra-06.0ae5c7fa.webp", width: 960, height: 723, alt: "Selfie of us eating chicken together", caption: "Our favorite thing to do is eating at our favorite spot" },
-        { src: "/photos/extra-07.95c0eaff.webp", width: 960, height: 723, alt: "Selfie of us at a table by the window", caption: "Our favorite thing to do is eating at our favorite spot" },
+        { src: "/photos/extra-06.0ae5c7fa.webp", width: 960, height: 723, alt: "Selfie of us eating chicken together", caption: "Our favorite thing to do is eating" },
+        { src: "/photos/extra-07.95c0eaff.webp", width: 960, height: 723, alt: "Selfie of us at a table by the window", caption: "Our favorite thing to do is eating" },
       ],
-      caption: "Our favorite thing to do is eating at our favorite spot",
+      caption: "Our favorite thing to do is eating",
     },
     movie: {
       title: "Movie night",
@@ -89,10 +90,6 @@ export const recap = {
     business: {
       title: "Our small business",
       photo: { src: "/photos/extra-05.1e40ab5a.webp", width: 960, height: 723, alt: "The two of us at our thrift selling spot", caption: "us while selling thrifted clothes. We really earn a lot of money from our small thrifting business" },
-    },
-    song: {
-      title: "Our song",
-      nowPlaying: "Now playing",
     },
     next: "Next",
   },
@@ -126,12 +123,15 @@ export const recap = {
     next: "Next",
   },
 
-  // The pixel tulips at the end.
+  // The tulips at the end, drawn with letters.
   tulips: {
     title: "For you, palangga",
     message: "To a prosperous year, full of blessings ahead of us.",
     hint: "Drag to turn, tap a bloom",
-    bouquetLabel: "A bouquet of pixel tulips. Arrow keys turn it, Enter sends hearts.",
+    // The bouquet is written with this word, over and over.
+    word: "palangga",
+    still: "/photos/tulips-still.a363d995.webp",
+    bouquetLabel: "A bouquet of tulips drawn with letters. Arrow keys turn it, Enter sends hearts.",
     next: "Next",
   },
 
@@ -154,6 +154,5 @@ export const recap = {
     play: "Play the song",
     pause: "Pause the song",
     previous: "Previous card",
-    next: "Next card",
   },
 } as const;
