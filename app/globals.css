@@ -108,6 +108,17 @@ button {
   animation: caret 0.9s steps(1) infinite;
 }
 
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 0.55s ease-out var(--wait) backwards;
+}
+
 @keyframes flame {
   from {
     transform: scale(1, 0.94) rotate(-3deg);

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { recap } from "@/content/recap";
 import type { Song } from "../useSong";
 import { Bow, PixelHeart, TulipDoodle } from "../ui/Decor";
-import Letter from "../ui/Letter";
+import FadingLetter from "../ui/FadingLetter";
 import NextButton from "../ui/NextButton";
 import Paper from "../ui/Paper";
 import Print from "../ui/Print";
@@ -56,9 +56,9 @@ export default function LetterTwo({ song, onNext }: { song: Song; onNext: () => 
                     <Bow className="absolute -bottom-2 left-1/2 w-12 -translate-x-1/2 text-maroon" />
                   </div>
                 </Reveal>
-                <Letter root={scroller} greeting={greeting} paragraphs={paragraphs} signOff={signOff} signature={signature} highlight={highlight} delay={3.6} scrollTo>
+                <FadingLetter root={scroller} greeting={greeting} paragraphs={paragraphs} signOff={signOff} signature={signature} highlight={highlight} delay={4}>
                   <NextButton label={next} onClick={onNext} />
-                </Letter>
+                </FadingLetter>
               </div>
             )}
           </div>
