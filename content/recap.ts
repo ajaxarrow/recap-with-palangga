@@ -57,6 +57,7 @@ export const recap = {
       { src: "/photos/memory-08.c516b7b9.webp", width: 960, height: 723, alt: "Selfie of us under the trees at Palaro", caption: "Palaro dateeee", date: "Mar 23", look: "wide" },
       { src: "/photos/day-0326-1828.ba156378.webp", width: 960, height: 720, alt: "A bucket of chicken and spaghetti", caption: "Jabi celebration after Palaro (arnis player man ang palangga)", date: "Mar 26", look: "print" },
       { src: "/photos/day-0424-1327.220cf770.webp", width: 813, height: 1080, alt: "Selfie of us, Axl wearing a cap", caption: "First date after my Luzon escapade (uban na unta sa sunod 🤞)", date: "Apr 24", look: "polaroid" },
+      { src: "/photos/day-0512-1200.5fe39ab8.webp", width: 597, height: 1080, alt: "Us with a funny crying face filter", caption: "Fullbright date", date: "May 12", look: "print" },
       { src: "/photos/memory-09.7746f5b1.webp", width: 813, height: 1080, alt: "Night selfie after jogging", caption: "Our first jog together", date: "Jun 14", look: "full", focus: "42% 50%" },
       { src: "/photos/day-0624-1237.8365bcd6.webp", width: 813, height: 1080, alt: "Selfie of us at the bus stop", caption: "Random pic at Lumbo bus stop", date: "Jun 24", look: "print" },
       { src: "/photos/day-0702-0037.47fff233.webp", width: 486, height: 1080, alt: "A silly late night video call", caption: "HAHAHAHHAHA", date: "Jul 2", look: "phone" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import Reveal from "./Reveal";
 import SignOff from "./SignOff";
@@ -29,7 +29,7 @@ type BlockProps = {
   step?: number;
   /** its turn has come */
   turn: boolean;
-  /** she is scrolling by herself, so start as soon as it is on screen */
+  /** she is scrolling by herself, so do not move the page for her */
   free: boolean;
   /** show everything now */
   all: boolean;
@@ -39,12 +39,11 @@ type BlockProps = {
 // One paragraph whose words fade in one after another.
 function Words({ root, text, className, step = WORD_MS, turn, free, all, onDone }: BlockProps) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const seen = useInView(ref, { root, once: true, amount: 0.12 });
   const reduce = useReducedMotion();
-  const [late, setLate] = useState(false);
   const words = text.split(" ");
   const instant = all || !!reduce;
-  const start = instant || late || (seen && (turn || free));
+  // strictly one after another: never before the paragraph above has finished
+  const start = instant || turn;
 
   // bring the next paragraph up, unless she is scrolling herself
   useEffect(() => {
@@ -53,14 +52,11 @@ function Words({ root, text, className, step = WORD_MS, turn, free, all, onDone 
     const box = el.getBoundingClientRect();
     const mine = ref.current.getBoundingClientRect();
     if (mine.bottom > box.bottom - 24) el.scrollTo({ top: el.scrollTop + mine.top - box.top - box.height * 0.28, behavior: "smooth" });
-    // never leave her waiting, even if the screen check does not fire
-    const timer = window.setTimeout(() => setLate(true), 2500);
-    return () => window.clearTimeout(timer);
   }, [turn, free, instant, root]);
 
   useEffect(() => {
     if (!start) return;
-    const timer = window.setTimeout(onDone, instant ? 0 : words.length * step + 250);
+    const timer = window.setTimeout(onDone, instant ? 0 : words.length * step + 450);
     return () => window.clearTimeout(timer);
   }, [start, instant, words.length, step, onDone]);
 
